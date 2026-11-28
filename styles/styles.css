@@ -8,12 +8,6 @@ p {
     font-family: 'Saira', sans-serif;
 }
 
-#inicio > span {
-    color: #211200;
-    font-family: 'Saira', sans-serif;
-    font-size: 10px;
-}
-
 table {
     width: 100%;
     margin: auto;
