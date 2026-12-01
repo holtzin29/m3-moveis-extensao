@@ -32,7 +32,9 @@
 }
 
 .botao-whatsapp {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     background-color: #1f9e4f;
     color: #fff;
     padding: 18px 34px;
@@ -106,10 +108,40 @@
     font-size: 15px;
 }
 
+.link-whatsapp,
 .link-instagram {
     display: inline-flex;
     align-items: center;
     gap: 8px;
+}
+
+.icone-whatsapp {
+    width: 20px;
+    height: 20px;
+}
+
+.icone-whatsapp .balao {
+    fill: none;
+    stroke: #211200;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+}
+
+.icone-whatsapp .telefone {
+    fill: #211200;
+}
+
+.botao-whatsapp .icone-whatsapp {
+    width: 22px;
+    height: 22px;
+}
+
+.botao-whatsapp .icone-whatsapp .balao {
+    stroke: #fff;
+}
+
+.botao-whatsapp .icone-whatsapp .telefone {
+    fill: #fff;
 }
 
 .icone-instagram {
