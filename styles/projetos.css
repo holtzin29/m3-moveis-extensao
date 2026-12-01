@@ -39,6 +39,33 @@
     margin: 0;
 }
 
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.filtro {
+    background-color: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-family: 'Figtree', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.filtro:hover {
+    background-color: rgba(255, 255, 255, .15);
+}
+
+.filtro.ativo {
+    background-color: #fff;
+    color: #A25F29;
+}
+
 @media (max-width: 800px) {
     #projetos {
         padding: 56px 16px;
