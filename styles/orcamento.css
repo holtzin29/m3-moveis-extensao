@@ -73,7 +73,7 @@
     font-weight: 300;
     font-size: clamp(40px, 5vw, 60px);
     line-height: 1.05;
-    max-width: 460px;
+    max-width: 560px;
     margin: 0 0 12px;
 }
 
@@ -106,6 +106,61 @@
     font-size: 15px;
 }
 
+.orcamento-form {
+    flex: 1.1;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.linha-form {
+    display: flex;
+    gap: 24px;
+}
+
+.campo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.campo label {
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    font-family: 'Figtree', sans-serif;
+    font-size: 15px;
+    color: #211200;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid #d4bf9f;
+    padding: 10px 0;
+    outline: none;
+}
+
+.campo textarea {
+    resize: vertical;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-bottom-color: #A25F29;
+}
+
+.orcamento-form .botao {
+    align-self: flex-start;
+    border: none;
+    cursor: pointer;
+    padding: 16px 28px;
+    font-size: 15px;
+}
+
 @media (max-width: 800px) {
     .chamada {
         flex-direction: column;
@@ -117,5 +172,10 @@
         flex-direction: column;
         padding: 64px 16px;
         gap: 48px;
+    }
+
+    .linha-form {
+        flex-direction: column;
+        gap: 32px;
     }
 }

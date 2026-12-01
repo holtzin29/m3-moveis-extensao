@@ -243,6 +243,44 @@
                     </div>
                 </div>
             </div>
+
+            <form class="orcamento-form" id="formOrcamento">
+                <div class="linha-form">
+                    <div class="campo">
+                        <label for="nome">Seu nome</label>
+                        <input type="text" id="nome" placeholder="Como podemos te chamar?" required>
+                    </div>
+                    <div class="campo">
+                        <label for="cidade">Sua cidade</label>
+                        <input type="text" id="cidade" placeholder="Onde será o projeto?">
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="ambiente">Qual ambiente você deseja planejar?</label>
+                    <select id="ambiente">
+                        <option value="">Selecione uma opção</option>
+                        <option>Cozinha</option>
+                        <option>Sala ou painel de TV</option>
+                        <option>Quarto</option>
+                        <option>Escritório</option>
+                        <option>Loja ou comércio</option>
+                        <option>Outro</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="medidas">Medidas aproximadas</label>
+                    <input type="text" id="medidas" placeholder="Ex.: 3,20 m x 2,80 m">
+                </div>
+
+                <div class="campo">
+                    <label for="ideia">Conte um pouco sobre sua ideia</label>
+                    <textarea id="ideia" rows="3" placeholder="Estilo, necessidades, prazo..."></textarea>
+                </div>
+
+                <button type="button" class="botao botao-cheio">Enviar solicitação <span aria-hidden="true">&rarr;</span></button>
+            </form>
         </section>
     </main>
     
