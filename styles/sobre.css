@@ -64,6 +64,25 @@
     opacity: .8;
 }
 
+.sobre-frase {
+    font-family: 'Saira', sans-serif;
+    font-size: 22px;
+    line-height: 1.45;
+    margin: 32px 0 0;
+    padding-left: 24px;
+    border-left: 2px solid #A25F29;
+}
+
+.fale-conosco {
+    display: inline-block;
+    margin-top: 36px;
+    color: #211200;
+    font-size: 13px;
+    font-weight: 500;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #211200;
+}
+
 @media (max-width: 800px) {
     #sobre {
         flex-direction: column;
