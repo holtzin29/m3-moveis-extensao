@@ -27,6 +27,7 @@ const filtrar = (categoria, botaoClicado) => {
 
 const enviarOrcamento = () => {
     let nome = document.getElementById("nome").value;
+    let telefone = document.getElementById("telefone").value;
     let cidade = document.getElementById("cidade").value;
     let ambiente = document.getElementById("ambiente").value;
     let medidas = document.getElementById("medidas").value;
@@ -37,7 +38,13 @@ const enviarOrcamento = () => {
         return;
     }
 
+    if (telefone === "") {
+        alert("Preencha o seu WhatsApp para a R2 conseguir falar com você.");
+        return;
+    }
+
     let mensagem = `Olá, R2! Meu nome é ${nome}.
+WhatsApp: ${telefone}
 Cidade: ${cidade}
 Ambiente: ${ambiente}
 Medidas aproximadas: ${medidas}
