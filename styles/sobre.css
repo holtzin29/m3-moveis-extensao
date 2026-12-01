@@ -1,0 +1,100 @@
+#sobre {
+    background-color: #F5ECE3;
+    color: #211200;
+    padding: 120px 8%;
+    font-family: 'Figtree', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 100px;
+}
+
+.sobre-foto {
+    position: relative;
+    flex: 1;
+}
+
+.sobre-foto img {
+    display: block;
+    width: 100%;
+    height: 620px;
+    object-fit: cover;
+}
+
+.sobre-selo {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 170px;
+    padding: 24px 22px;
+    background-color: #F5ECE3;
+    font-size: 9px;
+    letter-spacing: 2px;
+    line-height: 1.6;
+    text-transform: uppercase;
+    opacity: .9;
+}
+
+.sobre-texto {
+    flex: 1;
+    max-width: 440px;
+}
+
+.sobre-etiqueta {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+#sobre h2 {
+    font-family: 'Saira', sans-serif;
+    font-weight: 300;
+    font-size: clamp(40px, 5vw, 60px);
+    line-height: 1.05;
+    margin: 0 0 16px;
+}
+
+#sobre .sobre-texto p {
+    font-family: 'Figtree', sans-serif;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0;
+    opacity: .8;
+}
+
+.sobre-frase {
+    font-family: 'Saira', sans-serif;
+    font-size: 22px;
+    line-height: 1.45;
+    margin: 32px 0 0;
+    padding-left: 24px;
+    border-left: 2px solid #A25F29;
+}
+
+.fale-conosco {
+    display: inline-block;
+    margin-top: 36px;
+    color: #211200;
+    font-size: 13px;
+    font-weight: 500;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #211200;
+}
+
+@media (max-width: 800px) {
+    #sobre {
+        flex-direction: column;
+        padding: 64px 16px;
+        gap: 40px;
+    }
+
+    .sobre-foto {
+        width: 100%;
+    }
+
+    .sobre-foto img {
+        height: 380px;
+    }
+}

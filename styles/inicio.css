@@ -6,7 +6,7 @@
 }
 
 #inicio {
-    background: linear-gradient(to bottom, var(--areia) 72%, var(--bege) 72%);
+    background: linear-gradient(to bottom, var(--areia) calc(100% - 295px), var(--bege) calc(100% - 295px));
     padding: 40px 8% 60px;
     font-family: 'Figtree', sans-serif;
     color: var(--marrom);
@@ -166,7 +166,7 @@
 .atalho {
     position: relative;
     display: block;
-    height: 180px;
+    height: 270px;
     overflow: hidden;
     color: #fff;
     text-decoration: none;

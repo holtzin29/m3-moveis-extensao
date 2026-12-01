@@ -8,14 +8,17 @@
     <link rel="stylesheet" href="styles/header.css">
     <link rel="stylesheet" href="styles/inicio.css">
     <link rel="stylesheet" href="styles/projetos.css">
+    <link rel="stylesheet" href="styles/servicos.css">
+    <link rel="stylesheet" href="styles/processo.css">
+    <link rel="stylesheet" href="styles/sobre.css">
     <link href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
-        <img src="./imagem/imagens/imagem8.jpeg" alt="Logo da R2" id="logo">
+        <img src="./imagem/imagens/logo-r2.jpeg" alt="Logo da R2" id="logo">
         <nav>
             <a href="#projetos">Projetos</a>
-            <a href="#serviços">Serviços</a>
+            <a href="#servicos">Serviços</a>
             <a href="#processo">Processo</a>
             <a href="#sobre">Sobre</a>
             <a href="#iniciarProjeto" class="botao botao-cheio">Iniciar seu projeto <span aria-hidden="true">&rarr;</span></a>
@@ -82,30 +85,30 @@
             </div>
 
             <div class="filtros">
-                <button class="filtro ativo">Todos</button>
-                <button class="filtro">Cozinhas</button>
-                <button class="filtro">Salas</button>
-                <button class="filtro">Escritórios</button>
-                <button class="filtro">Comercial</button>
+                <button class="filtro ativo" onclick="filtrar('todos', this)">Todos</button>
+                <button class="filtro" onclick="filtrar('cozinha', this)">Cozinhas</button>
+                <button class="filtro" onclick="filtrar('sala', this)">Salas</button>
+                <button class="filtro" onclick="filtrar('escritorio', this)">Escritórios</button>
+                <button class="filtro" onclick="filtrar('comercial', this)">Comercial</button>
             </div>
 
-            <div class="projetos-lista">
-                <article class="projeto-card">
+            <div class="projetos-lista" id="listaProjetos">
+                <article class="projeto-card" data-categoria="sala">
                     <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.38 (2).jpeg" alt="Painel de TV com LED e nichos de madeira">
                     <span class="projeto-categoria">Sala</span>
                     <h3>Painel de TV com nichos</h3>
                 </article>
-                <article class="projeto-card">
+                <article class="projeto-card" data-categoria="cozinha">
                     <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.37 (3).jpeg" alt="Cozinha com ilha e coifa suspensa">
                     <span class="projeto-categoria">Cozinha</span>
                     <h3>Cozinha com ilha</h3>
                 </article>
-                <article class="projeto-card">
+                <article class="projeto-card" data-categoria="escritorio">
                     <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.35 (1).jpeg" alt="Mesa com lustre e estante com detalhes dourados">
                     <span class="projeto-categoria">Escritório</span>
                     <h3>Mesa e lustre</h3>
                 </article>
-                <article class="projeto-card">
+                <article class="projeto-card" data-categoria="bar">
                     <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.36 (3).jpeg" alt="Adega com portas de vidro e prateleiras iluminadas">
                     <span class="projeto-categoria">Bar</span>
                     <h3>Adega com portas de vidro</h3>
@@ -113,22 +116,110 @@
             </div>
 
             <div class="projetos-setas">
-                <button class="seta" id="setaVoltar" aria-label="Projeto anterior">&larr;</button>
-                <button class="seta" id="setaAvancar" aria-label="Próximo projeto">&rarr;</button>
+                <button class="seta" onclick="voltarProjeto()" aria-label="Projeto anterior">&larr;</button>
+                <button class="seta" onclick="avancarProjeto()" aria-label="Próximo projeto">&rarr;</button>
             </div>
         </section>
-        <table> 
-            <t1> 
-                <tr>
-                    <th> Nome </th>
-                    <th> Preço </th>
-                    <th> Quantidade </th>
-                </tr>
-                
-        </table>
+
+        <section id="servicos">
+            <div class="servicos-topo">
+                <div>
+                    <span class="servicos-etiqueta">O que fazemos</span>
+                    <h2>Ambientes pensados para sua rotina.</h2>
+                </div>
+                <p>Projetamos móveis que têm beleza, funcionalidade e acabamento preciso em cada detalhe.</p>
+            </div>
+
+            <div class="servicos-lista">
+                <article class="servico-card">
+                    <div class="servico-foto">
+                        <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.49 (1).jpeg" alt="Cozinha planejada em azul-marinho e branco">
+                        <span class="servico-numero">01</span>
+                    </div>
+                    <h3>Cozinhas</h3>
+                    <p>Praticidade, organização e beleza para o coração da casa.</p>
+                    <a href="#projetos" class="saiba-mais">Saiba mais <span aria-hidden="true">&rarr;</span></a>
+                </article>
+                <article class="servico-card">
+                    <div class="servico-foto">
+                        <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.38 (3).jpeg" alt="Painel de TV ripado com LED">
+                        <span class="servico-numero">02</span>
+                    </div>
+                    <h3>Salas e painéis</h3>
+                    <p>Conforto visual e soluções que integram seus momentos.</p>
+                    <a href="#projetos" class="saiba-mais">Saiba mais <span aria-hidden="true">&rarr;</span></a>
+                </article>
+                <article class="servico-card">
+                    <div class="servico-foto">
+                        <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.34.jpeg" alt="Escritório com estante de madeira e detalhes dourados">
+                        <span class="servico-numero">03</span>
+                    </div>
+                    <h3>Escritórios</h3>
+                    <p>Espaços produtivos, ergonômicos e com personalidade.</p>
+                    <a href="#projetos" class="saiba-mais">Saiba mais <span aria-hidden="true">&rarr;</span></a>
+                </article>
+                <article class="servico-card">
+                    <div class="servico-foto">
+                        <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.47.jpeg" alt="Lanchonete com balcão e mesas planejados">
+                        <span class="servico-numero">04</span>
+                    </div>
+                    <h3>Lojas e comércio</h3>
+                    <p>Ambientes que valorizam sua marca e a experiência do cliente.</p>
+                    <a href="#projetos" class="saiba-mais">Saiba mais <span aria-hidden="true">&rarr;</span></a>
+                </article>
+            </div>
+        </section>
+
+        <section id="processo">
+            <div class="processo-topo">
+                <div>
+                    <span class="processo-etiqueta">Como funciona</span>
+                    <h2>Do primeiro contato ao ambiente pronto.</h2>
+                </div>
+                <p>Um processo próximo e transparente para transformar suas ideias em móveis feitos para durar.</p>
+            </div>
+
+            <ol class="etapas">
+                <li class="etapa">
+                    <span class="etapa-numero">01</span>
+                    <h3>Primeiro contato</h3>
+                    <p>Você chama no WhatsApp e conta o que precisa.</p>
+                </li>
+                <li class="etapa">
+                    <span class="etapa-numero">02</span>
+                    <h3>Visita e medição</h3>
+                    <p>Medimos o ambiente e mostramos o mostruário de MDF e puxadores.</p>
+                </li>
+                <li class="etapa">
+                    <span class="etapa-numero">03</span>
+                    <h3>Projeto e orçamento</h3>
+                    <p>Na segunda visita você vê o projeto e o valor, e tira as dúvidas.</p>
+                </li>
+                <li class="etapa">
+                    <span class="etapa-numero">04</span>
+                    <h3>Fabricação e montagem</h3>
+                    <p>Fabricação em 15 a 20 dias e montagem no local, com 12 meses de garantia.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section id="sobre">
+            <div class="sobre-foto">
+                <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.43 (2).jpeg" alt="Guarda-roupa planejado com portas de correr e cômoda">
+                <span class="sobre-selo">Detalhes que fazem a diferença</span>
+            </div>
+            <div class="sobre-texto">
+                <span class="sobre-etiqueta">Sobre a R2</span>
+                <h2>Marcenaria feita com cuidado.</h2>
+                <p>A R2 começou em 2015, com uma cozinha feita para a mãe do Reginaldo. Vieram os amigos, os amigos dos amigos, e a marcenaria não parou mais. Hoje atende o Vale do Itajaí com MDF Duratex e 12 meses de garantia.</p>
+                <blockquote class="sobre-frase">"Qualidade é uma obrigação, sempre entregamos algo a mais."</blockquote>
+                <a href="#iniciarProjeto" class="fale-conosco">Fale com a R2 <span aria-hidden="true">&rarr;</span></a>
+            </div>
+        </section>
     </main>
     
     
     
+    <script src="scripts/scripts.js"></script>
 </body>
 </html>
