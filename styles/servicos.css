@@ -39,6 +39,65 @@
     opacity: .8;
 }
 
+.servicos-lista {
+    display: flex;
+    gap: 22px;
+    margin-top: 56px;
+}
+
+.servico-card {
+    flex: 1;
+}
+
+.servico-foto {
+    position: relative;
+}
+
+.servico-foto img {
+    display: block;
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+}
+
+.servico-numero {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+}
+
+.servico-card h3 {
+    font-family: 'Saira', sans-serif;
+    font-weight: 400;
+    font-size: 26px;
+    margin: 24px 0 10px;
+}
+
+#servicos .servico-card p {
+    font-family: 'Figtree', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 24px;
+    opacity: .8;
+}
+
+.saiba-mais {
+    display: inline-block;
+    color: #211200;
+    font-size: 13px;
+    font-weight: 500;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #211200;
+}
+
 @media (max-width: 800px) {
     #servicos {
         padding: 64px 16px;
