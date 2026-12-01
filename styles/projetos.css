@@ -84,6 +84,7 @@
     height: 440px;
     object-fit: cover;
     object-position: top;
+    border-radius: 14px;
 }
 
 .projeto-categoria {
