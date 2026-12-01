@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projeto De Extensão "M3"</title>
+    <title>R2 Móveis Planejados</title>
     <link rel="stylesheet" href="styles/styles.css">
     <link rel="stylesheet" href="styles/header.css">
     <link rel="stylesheet" href="styles/inicio.css">
@@ -11,18 +11,21 @@
     <link rel="stylesheet" href="styles/servicos.css">
     <link rel="stylesheet" href="styles/processo.css">
     <link rel="stylesheet" href="styles/sobre.css">
+    <link rel="stylesheet" href="styles/orcamento.css">
+    <link rel="stylesheet" href="styles/rodape.css">
     <link href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
         <img src="./imagem/imagens/logo-r2.jpeg" alt="Logo da R2" id="logo">
-        <nav>
-            <a href="#projetos">Projetos</a>
-            <a href="#servicos">Serviços</a>
-            <a href="#processo">Processo</a>
-            <a href="#sobre">Sobre</a>
-            <a href="#iniciarProjeto" class="botao botao-cheio">Iniciar seu projeto <span aria-hidden="true">&rarr;</span></a>
+        <nav id="menu">
+            <a href="#projetos" onclick="fecharMenu()">Projetos</a>
+            <a href="#servicos" onclick="fecharMenu()">Serviços</a>
+            <a href="#processo" onclick="fecharMenu()">Processo</a>
+            <a href="#sobre" onclick="fecharMenu()">Sobre</a>
+            <a href="#iniciarProjeto" class="botao botao-cheio" onclick="fecharMenu()">Iniciar seu projeto <span aria-hidden="true">&rarr;</span></a>
         </nav>
+        <button class="menu-celular" onclick="abrirMenu()" aria-label="Abrir menu">&#9776;</button>
     </header>
     <main>
         <section id="inicio">
@@ -44,7 +47,7 @@
                 </div>
 
                 <div class="inicio-foto">
-                    <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.37 (2).jpeg" alt="Cozinha planejada com ilha e coifa suspensa feita pela R2" id="imagemInicio">
+                    <img src="./imagem/imagens/cozinha-ilha-destaque.jpeg" alt="Cozinha planejada com ilha e coifa suspensa feita pela R2" id="imagemInicio">
                     <div class="inicio-selo">
                         <small>Do projeto</small>
                         <strong>R2</strong>
@@ -55,19 +58,19 @@
 
             <div class="inicio-atalhos">
                 <a href="#projetos" class="atalho">
-                    <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.41 (2).jpeg" alt="Cozinha planejada com bancada preta">
+                    <img src="./imagem/imagens/cozinha-bancada-preta.jpeg" alt="Cozinha planejada com bancada preta">
                     <span class="atalho-numero">01</span>
                     <span class="atalho-nome">Cozinhas</span>
                     <span class="atalho-seta" aria-hidden="true">&rarr;</span>
                 </a>
                 <a href="#projetos" class="atalho">
-                    <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.34.jpeg" alt="Escritório planejado com estante de madeira e detalhes dourados">
+                    <img src="./imagem/imagens/escritorio-estante-dourada.jpeg" alt="Escritório planejado com estante de madeira e detalhes dourados">
                     <span class="atalho-numero">02</span>
                     <span class="atalho-nome">Escritórios</span>
                     <span class="atalho-seta" aria-hidden="true">&rarr;</span>
                 </a>
                 <a href="#projetos" class="atalho">
-                    <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.46 (1).jpeg" alt="Vitrine planejada de uma loja de chocolates">
+                    <img src="./imagem/imagens/loja-de-mare.jpeg" alt="Vitrine planejada de uma loja de chocolates">
                     <span class="atalho-numero">03</span>
                     <span class="atalho-nome">Comercial</span>
                     <span class="atalho-seta" aria-hidden="true">&rarr;</span>
@@ -94,24 +97,69 @@
 
             <div class="projetos-lista" id="listaProjetos">
                 <article class="projeto-card" data-categoria="sala">
-                    <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.38 (2).jpeg" alt="Painel de TV com LED e nichos de madeira">
+                    <img src="./imagem/imagens/painel-tv-nichos.jpeg" alt="Painel de TV com LED e nichos de madeira">
                     <span class="projeto-categoria">Sala</span>
                     <h3>Painel de TV com nichos</h3>
                 </article>
                 <article class="projeto-card" data-categoria="cozinha">
-                    <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.37 (3).jpeg" alt="Cozinha com ilha e coifa suspensa">
+                    <img src="./imagem/imagens/cozinha-com-ilha.jpeg" alt="Cozinha com ilha e coifa suspensa">
                     <span class="projeto-categoria">Cozinha</span>
                     <h3>Cozinha com ilha</h3>
                 </article>
                 <article class="projeto-card" data-categoria="escritorio">
-                    <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.35 (1).jpeg" alt="Mesa com lustre e estante com detalhes dourados">
+                    <img src="./imagem/imagens/mesa-e-lustre.jpeg" alt="Mesa com lustre e estante com detalhes dourados">
                     <span class="projeto-categoria">Escritório</span>
                     <h3>Mesa e lustre</h3>
                 </article>
                 <article class="projeto-card" data-categoria="bar">
-                    <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.36 (3).jpeg" alt="Adega com portas de vidro e prateleiras iluminadas">
+                    <img src="./imagem/imagens/adega-portas-de-vidro.jpeg" alt="Adega com portas de vidro e prateleiras iluminadas">
                     <span class="projeto-categoria">Bar</span>
                     <h3>Adega com portas de vidro</h3>
+                </article>
+                <article class="projeto-card" data-categoria="cozinha">
+                    <img src="./imagem/imagens/cozinha-azul-e-branca.jpeg" alt="Cozinha planejada em azul-marinho e branco">
+                    <span class="projeto-categoria">Cozinha</span>
+                    <h3>Cozinha azul e branca</h3>
+                </article>
+                <article class="projeto-card" data-categoria="sala">
+                    <img src="./imagem/imagens/sala-painel-tv-marrom.jpeg" alt="Painel de TV marrom com iluminação embutida">
+                    <span class="projeto-categoria">Sala</span>
+                    <h3>Painel de TV com LED</h3>
+                </article>
+                <article class="projeto-card" data-categoria="sala">
+                    <img src="./imagem/imagens/sala-de-jantar-lustre.jpeg" alt="Sala de jantar com mesa de vidro e lustre de cristal">
+                    <span class="projeto-categoria">Sala</span>
+                    <h3>Sala de jantar</h3>
+                </article>
+                <article class="projeto-card" data-categoria="sala">
+                    <img src="./imagem/imagens/sala-aparador-com-banquetas.jpeg" alt="Aparador atrás do sofá com banquetas">
+                    <span class="projeto-categoria">Sala</span>
+                    <h3>Aparador com banquetas</h3>
+                </article>
+                <article class="projeto-card" data-categoria="escritorio">
+                    <img src="./imagem/imagens/escritorio-estante-iluminada.jpeg" alt="Estante de madeira com prateleiras iluminadas">
+                    <span class="projeto-categoria">Escritório</span>
+                    <h3>Estante iluminada</h3>
+                </article>
+                <article class="projeto-card" data-categoria="quarto">
+                    <img src="./imagem/imagens/guarda-roupa-portas-de-correr.jpeg" alt="Guarda-roupa com portas de correr em madeira">
+                    <span class="projeto-categoria">Quarto</span>
+                    <h3>Guarda-roupa de correr</h3>
+                </article>
+                <article class="projeto-card" data-categoria="quarto">
+                    <img src="./imagem/imagens/quarto-cabeceira-e-criados.jpeg" alt="Cabeceira com criados-mudos suspensos">
+                    <span class="projeto-categoria">Quarto</span>
+                    <h3>Cabeceira e criados</h3>
+                </article>
+                <article class="projeto-card" data-categoria="comercial">
+                    <img src="./imagem/imagens/loja-de-mare.jpeg" alt="Vitrine de vidro de uma loja de chocolates">
+                    <span class="projeto-categoria">Comercial</span>
+                    <h3>Vitrine de loja de chocolates</h3>
+                </article>
+                <article class="projeto-card" data-categoria="comercial">
+                    <img src="./imagem/imagens/clinica-la-pet-recepcao.jpeg" alt="Recepção de clínica veterinária com painel ripado">
+                    <span class="projeto-categoria">Comercial</span>
+                    <h3>Clínica veterinária</h3>
                 </article>
             </div>
 
@@ -133,7 +181,7 @@
             <div class="servicos-lista">
                 <article class="servico-card">
                     <div class="servico-foto">
-                        <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.49 (1).jpeg" alt="Cozinha planejada em azul-marinho e branco">
+                        <img src="./imagem/imagens/cozinha-azul-e-branca.jpeg" alt="Cozinha planejada em azul-marinho e branco">
                         <span class="servico-numero">01</span>
                     </div>
                     <h3>Cozinhas</h3>
@@ -142,7 +190,7 @@
                 </article>
                 <article class="servico-card">
                     <div class="servico-foto">
-                        <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.38 (3).jpeg" alt="Painel de TV ripado com LED">
+                        <img src="./imagem/imagens/painel-tv-led.jpeg" alt="Painel de TV ripado com LED">
                         <span class="servico-numero">02</span>
                     </div>
                     <h3>Salas e painéis</h3>
@@ -151,7 +199,7 @@
                 </article>
                 <article class="servico-card">
                     <div class="servico-foto">
-                        <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.34.jpeg" alt="Escritório com estante de madeira e detalhes dourados">
+                        <img src="./imagem/imagens/escritorio-estante-dourada.jpeg" alt="Escritório com estante de madeira e detalhes dourados">
                         <span class="servico-numero">03</span>
                     </div>
                     <h3>Escritórios</h3>
@@ -160,7 +208,7 @@
                 </article>
                 <article class="servico-card">
                     <div class="servico-foto">
-                        <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.47.jpeg" alt="Lanchonete com balcão e mesas planejados">
+                        <img src="./imagem/imagens/lanchonete-yogo-planet.jpeg" alt="Lanchonete com balcão e mesas planejados">
                         <span class="servico-numero">04</span>
                     </div>
                     <h3>Lojas e comércio</h3>
@@ -205,18 +253,119 @@
 
         <section id="sobre">
             <div class="sobre-foto">
-                <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.43 (2).jpeg" alt="Guarda-roupa planejado com portas de correr e cômoda">
+                <img src="./imagem/imagens/guarda-roupa-comoda.jpeg" alt="Guarda-roupa planejado com portas de correr e cômoda">
                 <span class="sobre-selo">Detalhes que fazem a diferença</span>
             </div>
             <div class="sobre-texto">
                 <span class="sobre-etiqueta">Sobre a R2</span>
                 <h2>Marcenaria feita com cuidado.</h2>
-                <p>A R2 começou em 2015, com uma cozinha feita para a mãe do Reginaldo. Vieram os amigos, os amigos dos amigos, e a marcenaria não parou mais. Hoje atende o Vale do Itajaí com MDF Duratex e 12 meses de garantia.</p>
+                <p>A R2 começou em 2015, com uma cozinha feita para a mãe do Reginaldo. Vieram os amigos, os amigos dos amigos, e a marcenaria não parou mais. Hoje atende todo o Vale do Itajaí, com 12 meses de garantia.</p>
                 <blockquote class="sobre-frase">"Qualidade é uma obrigação, sempre entregamos algo a mais."</blockquote>
                 <a href="#iniciarProjeto" class="fale-conosco">Fale com a R2 <span aria-hidden="true">&rarr;</span></a>
             </div>
         </section>
+
+        <section class="chamada">
+            <div>
+                <span class="chamada-etiqueta">Seu projeto começa aqui</span>
+                <h2>Planeje seu ambiente com a R<span class="r2-vermelho">2</span>.</h2>
+            </div>
+            <a href="https://wa.me/5547996823190" target="_blank" rel="noopener" class="botao-whatsapp">
+                <svg class="icone-whatsapp" viewBox="0 0 24 24" aria-hidden="true">
+                    <path class="balao" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"></path>
+                    <path class="telefone" d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l1-1.5-2-1-1 1c-1.2-.5-2.1-1.4-2.6-2.6l1-1-1-2L9 8.5Z"></path>
+                </svg>
+                Chamar no WhatsApp
+            </a>
+        </section>
+
+        <section id="iniciarProjeto">
+            <div class="orcamento-texto">
+                <span class="orcamento-etiqueta">Solicite um orçamento</span>
+                <h2>Vamos tirar seu projeto do papel?</h2>
+                <p>Conte um pouco sobre o ambiente que você deseja transformar. Nossa equipe entra em contato para dar o próximo passo.</p>
+
+                <div class="contatos">
+                    <div>
+                        <span class="contato-titulo">WhatsApp</span>
+                        <a href="https://wa.me/5547996823190" target="_blank" rel="noopener" class="link-whatsapp">
+                            <svg class="icone-whatsapp" viewBox="0 0 24 24" aria-hidden="true">
+                                <path class="balao" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"></path>
+                                <path class="telefone" d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l1-1.5-2-1-1 1c-1.2-.5-2.1-1.4-2.6-2.6l1-1-1-2L9 8.5Z"></path>
+                            </svg>
+                            (47) 99682-3190
+                        </a>
+                    </div>
+                    <div>
+                        <span class="contato-titulo">Instagram</span>
+                        <a href="https://www.instagram.com/r2moveisplanejados/" target="_blank" rel="noopener" class="link-instagram">
+                            <svg class="icone-instagram" viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <circle cx="17.5" cy="6.5" r="1"></circle>
+                            </svg>
+                            @r2moveisplanejados
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <form class="orcamento-form" id="formOrcamento">
+                <div class="linha-form">
+                    <div class="campo">
+                        <label for="nome">Seu nome</label>
+                        <input type="text" id="nome" placeholder="Como podemos te chamar?" required>
+                    </div>
+                    <div class="campo">
+                        <label for="cidade">Sua cidade</label>
+                        <input type="text" id="cidade" placeholder="Onde será o projeto?">
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="ambiente">Qual ambiente você deseja planejar?</label>
+                    <select id="ambiente">
+                        <option value="">Selecione uma opção</option>
+                        <option>Cozinha</option>
+                        <option>Sala ou painel de TV</option>
+                        <option>Quarto</option>
+                        <option>Escritório</option>
+                        <option>Loja ou comércio</option>
+                        <option>Outro</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="medidas">Medidas aproximadas</label>
+                    <input type="text" id="medidas" placeholder="Ex.: 3,20 m x 2,80 m">
+                </div>
+
+                <div class="campo">
+                    <label for="ideia">Conte um pouco sobre sua ideia</label>
+                    <textarea id="ideia" rows="3" placeholder="Estilo, necessidades, prazo..."></textarea>
+                </div>
+
+                <button type="button" class="botao botao-cheio" onclick="enviarOrcamento()">Enviar solicitação <span aria-hidden="true">&rarr;</span></button>
+            </form>
+        </section>
     </main>
+
+    <footer>
+        <div class="rodape-topo">
+            <img src="./imagem/imagens/logo-r2.jpeg" alt="Logo da R2" class="rodape-logo">
+            <p>Móveis planejados que transformam espaços em lugares para viver bem.</p>
+            <nav class="rodape-menu">
+                <a href="#projetos">Projetos</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#processo">Processo</a>
+                <a href="#sobre">Sobre</a>
+            </nav>
+        </div>
+        <div class="rodape-base">
+            <span>&copy; R2 Móveis Planejados</span>
+            <span>Atendemos todo o Vale do Itajaí</span>
+        </div>
+    </footer>
     
     
     
