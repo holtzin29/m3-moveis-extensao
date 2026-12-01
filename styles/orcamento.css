@@ -90,7 +90,8 @@
 
 .contatos {
     display: flex;
-    gap: 40px;
+    flex-wrap: wrap;
+    gap: 24px 40px;
     margin-top: 64px;
 }
 
@@ -110,12 +111,14 @@
 
 .link-whatsapp,
 .link-instagram {
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     gap: 8px;
 }
 
 .icone-whatsapp {
+    flex-shrink: 0;
     width: 20px;
     height: 20px;
 }
