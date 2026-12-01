@@ -82,30 +82,30 @@
             </div>
 
             <div class="filtros">
-                <button class="filtro ativo">Todos</button>
-                <button class="filtro">Cozinhas</button>
-                <button class="filtro">Salas</button>
-                <button class="filtro">Escritórios</button>
-                <button class="filtro">Comercial</button>
+                <button class="filtro ativo" onclick="filtrar('todos', this)">Todos</button>
+                <button class="filtro" onclick="filtrar('cozinha', this)">Cozinhas</button>
+                <button class="filtro" onclick="filtrar('sala', this)">Salas</button>
+                <button class="filtro" onclick="filtrar('escritorio', this)">Escritórios</button>
+                <button class="filtro" onclick="filtrar('comercial', this)">Comercial</button>
             </div>
 
-            <div class="projetos-lista">
-                <article class="projeto-card">
+            <div class="projetos-lista" id="listaProjetos">
+                <article class="projeto-card" data-categoria="sala">
                     <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.38 (2).jpeg" alt="Painel de TV com LED e nichos de madeira">
                     <span class="projeto-categoria">Sala</span>
                     <h3>Painel de TV com nichos</h3>
                 </article>
-                <article class="projeto-card">
+                <article class="projeto-card" data-categoria="cozinha">
                     <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.37 (3).jpeg" alt="Cozinha com ilha e coifa suspensa">
                     <span class="projeto-categoria">Cozinha</span>
                     <h3>Cozinha com ilha</h3>
                 </article>
-                <article class="projeto-card">
+                <article class="projeto-card" data-categoria="escritorio">
                     <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.35 (1).jpeg" alt="Mesa com lustre e estante com detalhes dourados">
                     <span class="projeto-categoria">Escritório</span>
                     <h3>Mesa e lustre</h3>
                 </article>
-                <article class="projeto-card">
+                <article class="projeto-card" data-categoria="bar">
                     <img src="./imagem/imagens/WhatsApp Image 2026-11-13 at 19.48.36 (3).jpeg" alt="Adega com portas de vidro e prateleiras iluminadas">
                     <span class="projeto-categoria">Bar</span>
                     <h3>Adega com portas de vidro</h3>
@@ -113,8 +113,8 @@
             </div>
 
             <div class="projetos-setas">
-                <button class="seta" id="setaVoltar" aria-label="Projeto anterior">&larr;</button>
-                <button class="seta" id="setaAvancar" aria-label="Próximo projeto">&rarr;</button>
+                <button class="seta" onclick="voltarProjeto()" aria-label="Projeto anterior">&larr;</button>
+                <button class="seta" onclick="avancarProjeto()" aria-label="Próximo projeto">&rarr;</button>
             </div>
         </section>
         <table> 
