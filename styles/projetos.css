@@ -99,6 +99,28 @@
     margin: 6px 0 0;
 }
 
+.projetos-setas {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.seta {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #fff;
+    background-color: transparent;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.seta:hover {
+    background-color: rgba(255, 255, 255, .15);
+}
+
 @media (max-width: 800px) {
     #projetos {
         padding: 56px 16px;
