@@ -98,6 +98,16 @@
     border-bottom: 1px solid #211200;
 }
 
+@media (max-width: 1000px) {
+    .servicos-lista {
+        flex-wrap: wrap;
+    }
+
+    .servico-card {
+        flex: 1 1 calc(50% - 11px);
+    }
+}
+
 @media (max-width: 800px) {
     #servicos {
         padding: 64px 16px;
@@ -106,5 +116,9 @@
     .servicos-topo {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .servico-card {
+        flex: 1 1 100%;
     }
 }
