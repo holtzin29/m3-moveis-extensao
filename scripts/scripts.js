@@ -46,3 +46,16 @@ Ideia: ${ideia}`;
     let url = "https://wa.me/5547996823190?text=" + encodeURIComponent(mensagem);
     window.open(url);
 };
+
+const abrirMenu = () => {
+    let menu = document.getElementById("menu");
+    if (menu.className === "aberto") {
+        menu.className = "";
+    } else {
+        menu.className = "aberto";
+    }
+};
+
+const fecharMenu = () => {
+    document.getElementById("menu").className = "";
+};

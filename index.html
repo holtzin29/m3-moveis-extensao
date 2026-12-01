@@ -18,13 +18,14 @@
 <body>
     <header>
         <img src="./imagem/imagens/logo-r2.jpeg" alt="Logo da R2" id="logo">
-        <nav>
-            <a href="#projetos">Projetos</a>
-            <a href="#servicos">Serviços</a>
-            <a href="#processo">Processo</a>
-            <a href="#sobre">Sobre</a>
-            <a href="#iniciarProjeto" class="botao botao-cheio">Iniciar seu projeto <span aria-hidden="true">&rarr;</span></a>
+        <nav id="menu">
+            <a href="#projetos" onclick="fecharMenu()">Projetos</a>
+            <a href="#servicos" onclick="fecharMenu()">Serviços</a>
+            <a href="#processo" onclick="fecharMenu()">Processo</a>
+            <a href="#sobre" onclick="fecharMenu()">Sobre</a>
+            <a href="#iniciarProjeto" class="botao botao-cheio" onclick="fecharMenu()">Iniciar seu projeto <span aria-hidden="true">&rarr;</span></a>
         </nav>
+        <button class="menu-celular" onclick="abrirMenu()" aria-label="Abrir menu">&#9776;</button>
     </header>
     <main>
         <section id="inicio">
