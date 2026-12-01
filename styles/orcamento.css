@@ -46,10 +46,76 @@
     background-color: #18823f;
 }
 
+#iniciarProjeto {
+    background-color: #fffdf9;
+    color: #211200;
+    padding: 120px 8%;
+    font-family: 'Figtree', sans-serif;
+    display: flex;
+    gap: 80px;
+}
+
+.orcamento-texto {
+    flex: 1;
+}
+
+.orcamento-etiqueta {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+}
+
+#iniciarProjeto h2 {
+    font-family: 'Saira', sans-serif;
+    font-weight: 300;
+    font-size: clamp(40px, 5vw, 60px);
+    line-height: 1.05;
+    max-width: 460px;
+    margin: 0 0 12px;
+}
+
+#iniciarProjeto .orcamento-texto p {
+    font-family: 'Figtree', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 400px;
+    margin: 0;
+    opacity: .8;
+}
+
+.contatos {
+    display: flex;
+    gap: 40px;
+    margin-top: 64px;
+}
+
+.contato-titulo {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: .7;
+}
+
+.contatos a {
+    color: #211200;
+    font-size: 15px;
+}
+
 @media (max-width: 800px) {
     .chamada {
         flex-direction: column;
         align-items: flex-start;
         padding: 56px 16px;
+    }
+
+    #iniciarProjeto {
+        flex-direction: column;
+        padding: 64px 16px;
+        gap: 48px;
     }
 }
