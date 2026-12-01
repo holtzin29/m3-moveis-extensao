@@ -1,0 +1,55 @@
+.chamada {
+    background-color: #33241a;
+    color: #fff;
+    padding: 80px 8%;
+    font-family: 'Figtree', sans-serif;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+}
+
+.chamada-etiqueta {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+.chamada h2 {
+    font-family: 'Saira', sans-serif;
+    font-weight: 300;
+    font-size: clamp(40px, 5vw, 60px);
+    line-height: 1.05;
+    max-width: 580px;
+    margin: 0;
+}
+
+.r2-vermelho {
+    color: #d9443a;
+}
+
+.botao-whatsapp {
+    display: inline-block;
+    background-color: #1f9e4f;
+    color: #fff;
+    padding: 18px 34px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.botao-whatsapp:hover {
+    background-color: #18823f;
+}
+
+@media (max-width: 800px) {
+    .chamada {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 56px 16px;
+    }
+}
