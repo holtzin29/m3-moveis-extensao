@@ -24,3 +24,25 @@ const filtrar = (categoria, botaoClicado) => {
         }
     });
 };
+
+const enviarOrcamento = () => {
+    let nome = document.getElementById("nome").value;
+    let cidade = document.getElementById("cidade").value;
+    let ambiente = document.getElementById("ambiente").value;
+    let medidas = document.getElementById("medidas").value;
+    let ideia = document.getElementById("ideia").value;
+
+    if (nome === "") {
+        alert("Preencha o seu nome para enviar a solicitação.");
+        return;
+    }
+
+    let mensagem = `Olá, R2! Meu nome é ${nome}.
+Cidade: ${cidade}
+Ambiente: ${ambiente}
+Medidas aproximadas: ${medidas}
+Ideia: ${ideia}`;
+
+    let url = "https://wa.me/5547996823190?text=" + encodeURIComponent(mensagem);
+    window.open(url);
+};
