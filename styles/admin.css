@@ -161,3 +161,20 @@ body {
     text-decoration: none;
     margin-bottom: 8px;
 }
+
+.botao-apagar {
+    margin-top: 16px;
+    padding: 8px 16px;
+    border: 1px solid #b3261e;
+    border-radius: 999px;
+    background-color: transparent;
+    color: #b3261e;
+    font-family: 'Figtree', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.botao-apagar:hover {
+    background-color: #b3261e;
+    color: #fff;
+}
