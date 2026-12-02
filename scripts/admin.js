@@ -10,13 +10,24 @@ const escapar = (texto) => {
 };
 
 // Monta o link do WhatsApp do cliente só com os números.
-// Se ele digitou sem o 55 do Brasil, eu coloco
-const linkWhatsApp = (telefone) => {
-    let numeros = telefone.replace(/\D/g, "");
+// Se ele digitou sem o 55 do Brasil, eu coloco.
+// A conversa já abre com uma mensagem pronta, que o Reginaldo pode mudar antes de enviar
+const linkWhatsApp = (pedido) => {
+    let numeros = pedido.telefone.replace(/\D/g, "");
     if (numeros.length <= 11) {
         numeros = "55" + numeros;
     }
-    return "https://wa.me/" + numeros;
+
+    // só o primeiro nome, fica mais natural na conversa
+    let primeiroNome = pedido.nome.trim().split(" ")[0];
+
+    let mensagem = `Olá, ${primeiroNome}! Aqui é o Reginaldo, da R2 Móveis Planejados. Recebi seu pedido de orçamento pelo site`;
+    if (pedido.ambiente && pedido.ambiente !== "Outro") {
+        mensagem += ` para ${pedido.ambiente}`;
+    }
+    mensagem += ". Podemos conversar?";
+
+    return "https://wa.me/" + numeros + "?text=" + encodeURIComponent(mensagem);
 };
 
 const mostrarPedidos = (pedidos) => {
@@ -49,7 +60,7 @@ const mostrarPedidos = (pedidos) => {
                 </button>
                 <span class="pedido-data">${data}</span>
                 <h2>${escapar(pedido.nome)}</h2>
-                <a href="${linkWhatsApp(pedido.telefone)}" target="_blank" class="pedido-whatsapp">${escapar(pedido.telefone)}</a>
+                <a href="${linkWhatsApp(pedido)}" target="_blank" class="pedido-whatsapp">${escapar(pedido.telefone)}</a>
                 <p><strong>Cidade:</strong> ${escapar(pedido.cidade)}</p>
                 <p><strong>Ambiente:</strong> ${escapar(pedido.ambiente)}</p>
                 <p><strong>Medidas:</strong> ${escapar(pedido.medidas)}</p>
