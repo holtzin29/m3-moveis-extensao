@@ -130,6 +130,7 @@ body {
 }
 
 .pedido-card {
+    position: relative;
     background-color: #fffdf9;
     border-radius: 14px;
     padding: 24px;
@@ -140,6 +141,7 @@ body {
     font-weight: 600;
     font-size: 20px;
     margin: 6px 0;
+    padding-right: 32px;
 }
 
 .pedido-card p {
@@ -162,15 +164,20 @@ body {
     margin-bottom: 8px;
 }
 
+/* lixeira no canto de cima do card */
 .botao-apagar {
-    margin-top: 16px;
-    padding: 8px 16px;
-    border: 1px solid #b3261e;
-    border-radius: 999px;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
     background-color: transparent;
     color: #b3261e;
-    font-family: 'Figtree', sans-serif;
-    font-size: 13px;
     cursor: pointer;
 }
 

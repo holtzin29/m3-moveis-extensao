@@ -38,6 +38,15 @@ const mostrarPedidos = (pedidos) => {
 
         lista.innerHTML += `
             <article class="pedido-card">
+                <button type="button" class="botao-apagar" onclick="apagarPedido('${pedido._id}')" title="Apagar pedido" aria-label="Apagar pedido">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 6h18"></path>
+                        <path d="M8 6V4h8v2"></path>
+                        <path d="M19 6l-1 14H6L5 6"></path>
+                        <path d="M10 11v6"></path>
+                        <path d="M14 11v6"></path>
+                    </svg>
+                </button>
                 <span class="pedido-data">${data}</span>
                 <h2>${escapar(pedido.nome)}</h2>
                 <a href="${linkWhatsApp(pedido.telefone)}" target="_blank" class="pedido-whatsapp">${escapar(pedido.telefone)}</a>
@@ -45,7 +54,6 @@ const mostrarPedidos = (pedidos) => {
                 <p><strong>Ambiente:</strong> ${escapar(pedido.ambiente)}</p>
                 <p><strong>Medidas:</strong> ${escapar(pedido.medidas)}</p>
                 <p><strong>Ideia:</strong> ${escapar(pedido.ideia)}</p>
-                <button type="button" class="botao-apagar" onclick="apagarPedido('${pedido._id}')">Apagar pedido</button>
             </article>
         `;
     });
