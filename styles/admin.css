@@ -101,3 +101,63 @@ body {
         padding: 28px 20px;
     }
 }
+
+.mensagem-erro {
+    color: #b3261e;
+    font-size: 13px;
+    margin: 12px 0 0;
+    min-height: 18px;
+}
+
+.area-pedidos {
+    display: none;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.area-pedidos h1 {
+    font-family: 'Saira', sans-serif;
+    font-weight: 400;
+    font-size: 34px;
+    margin: 0 0 8px;
+}
+
+.lista-pedidos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+}
+
+.pedido-card {
+    background-color: #fffdf9;
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.pedido-card h2 {
+    font-family: 'Saira', sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    margin: 6px 0;
+}
+
+.pedido-card p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 8px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.pedido-data {
+    font-size: 12px;
+    opacity: .6;
+}
+
+.pedido-whatsapp {
+    display: inline-block;
+    color: #A25F29;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 8px;
+}
