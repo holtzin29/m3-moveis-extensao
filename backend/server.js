@@ -76,6 +76,20 @@ app.post('/orcamentos', async (req, res) => {
     }
 });
 
+app.get('/orcamentos', async (req, res) => {
+    const senha = req.headers.senha;
+    if (!process.env.ADMIN_SENHA || senha !== process.env.ADMIN_SENHA) {
+        return res.status(401).json({ erro: 'Senha inválida' });
+    }
+    try {
+        const lista = await orcamentos.find().sort({ criadoEm: -1 }).toArray();
+        res.status(200).json(lista);
+    } catch (erro) {
+        console.error(erro);
+        res.status(500).json({ erro: 'Erro no servidor' });
+    }
+});
+
 app.listen(porta, () => {
     console.log('Servidor escutando na porta ' + porta);
 });
