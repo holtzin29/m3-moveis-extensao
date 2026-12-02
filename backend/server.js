@@ -1,6 +1,9 @@
+import 'dotenv/config';
 import express from 'express';
+import cors from 'cors';
 
 const app = express();
+app.use(cors({ origin: process.env.ORIGEM_FRONT }));
 app.use(express.json());
 
 const porta = process.env.PORT || 3000;
