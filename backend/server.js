@@ -96,6 +96,27 @@ app.get('/orcamentos', async (req, res) => {
     }
 });
 
+// Apaga um pedido pela Área do marceneiro. Usa a mesma senha do GET /orcamentos
+app.delete('/orcamentos/:id', async (req, res) => {
+    const senha = req.headers.senha;
+    if (!process.env.ADMIN_SENHA || senha !== process.env.ADMIN_SENHA) {
+        return res.status(401).json({ erro: 'Senha inválida' });
+    }
+    try {
+        if (!ObjectId.isValid(req.params.id)) {
+            return res.status(404).json({ erro: 'Pedido não encontrado' });
+        }
+        const resultado = await orcamentos.deleteOne({ _id: new ObjectId(req.params.id) });
+        if (resultado.deletedCount === 0) {
+            return res.status(404).json({ erro: 'Pedido não encontrado' });
+        }
+        res.status(200).json({ mensagem: 'Pedido apagado' });
+    } catch (erro) {
+        console.error(erro);
+        res.status(500).json({ erro: 'Erro no servidor' });
+    }
+});
+
 app.listen(porta, () => {
     console.log('Servidor escutando na porta ' + porta);
 });

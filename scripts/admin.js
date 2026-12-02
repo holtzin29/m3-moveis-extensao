@@ -1,3 +1,6 @@
+// Guardo a senha depois que ela der certo, para usar de novo na hora de apagar
+let senhaCerta = "";
+
 // Tudo que vem do formulário do site é digitado por qualquer pessoa,
 // então troco os caracteres especiais antes de colocar na tela
 const escapar = (texto) => {
@@ -42,6 +45,7 @@ const mostrarPedidos = (pedidos) => {
                 <p><strong>Ambiente:</strong> ${escapar(pedido.ambiente)}</p>
                 <p><strong>Medidas:</strong> ${escapar(pedido.medidas)}</p>
                 <p><strong>Ideia:</strong> ${escapar(pedido.ideia)}</p>
+                <button type="button" class="botao-apagar" onclick="apagarPedido('${pedido._id}')">Apagar pedido</button>
             </article>
         `;
     });
@@ -69,10 +73,44 @@ const entrar = async () => {
         }
 
         const pedidos = await response.json();
+        senhaCerta = senha;
         mostrarPedidos(pedidos);
     } catch (erro) {
         // cai aqui quando o servidor está fora do ar
         console.error("Erro ao buscar os pedidos", erro);
         mensagem.innerHTML = "Não foi possível conectar ao servidor. Tente de novo em 1 minuto.";
+    }
+};
+
+// Busca a lista de novo, já com a senha que deu certo no Entrar
+const atualizarPedidos = async () => {
+    const response = await fetch(`${API_URL}/orcamentos`, {
+        headers: { senha: senhaCerta }
+    });
+    const pedidos = await response.json();
+    mostrarPedidos(pedidos);
+};
+
+const apagarPedido = async (id) => {
+    // pergunta antes, porque depois de apagado não tem como voltar
+    if (!confirm("Apagar este pedido? Não dá para desfazer.")) {
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_URL}/orcamentos/${id}`, {
+            method: "DELETE",
+            headers: { senha: senhaCerta }
+        });
+
+        if (!response.ok) {
+            alert("Não foi possível apagar o pedido.");
+            return;
+        }
+
+        atualizarPedidos();
+    } catch (erro) {
+        console.error("Erro ao apagar o pedido", erro);
+        alert("Não foi possível conectar ao servidor. Tente de novo em 1 minuto.");
     }
 };
