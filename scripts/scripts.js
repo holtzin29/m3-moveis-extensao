@@ -43,6 +43,28 @@ const enviarOrcamento = () => {
         return;
     }
 
+    // Salva o pedido no banco para ele aparecer na área do marceneiro,
+    // mesmo que o cliente desista de apertar enviar no WhatsApp.
+    // Não espero a resposta: se o servidor estiver dormindo ou fora do ar,
+    // o WhatsApp abre do mesmo jeito e o pedido não se perde.
+    let pedido = {
+        nome: nome,
+        telefone: telefone,
+        cidade: cidade,
+        ambiente: ambiente,
+        medidas: medidas,
+        ideia: ideia
+    };
+
+    fetch(`${API_URL}/orcamentos`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(pedido)
+    })
+        .then(response => response.json())
+        .then(data => console.log("Pedido salvo", data))
+        .catch(erro => console.error("Erro ao salvar o pedido", erro));
+
     let mensagem = `Olá, R2! Meu nome é ${nome}.
 WhatsApp: ${telefone}
 Cidade: ${cidade}

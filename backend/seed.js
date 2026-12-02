@@ -3,6 +3,12 @@
 // Rodar com: npm run seed
 import 'dotenv/config';
 import { MongoClient } from 'mongodb';
+import dns from 'node:dns';
+
+// No Windows o Node às vezes não consegue resolver o endereço "mongodb+srv"
+// do Atlas pelo DNS da rede de casa (erro querySrv ECONNREFUSED).
+// Usando o DNS do Google e da Cloudflare isso não acontece.
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 const projetos = [
     { nome: 'Painel de TV com nichos', categoria: 'sala', rotulo: 'Sala', imagem: 'imagem/imagens/painel-tv-nichos.jpeg', alt: 'Painel de TV com LED e nichos de madeira' },

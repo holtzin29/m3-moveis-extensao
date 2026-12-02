@@ -20,9 +20,19 @@
             <h1>Área do marceneiro</h1>
             <p>Digite a senha para ver os pedidos que chegaram pelo site.</p>
             <label for="senha">Senha</label>
-            <input type="password" id="senha" autocomplete="current-password">
-            <button type="button" class="botao-entrar">Entrar</button>
+            <input type="password" id="senha" autocomplete="current-password" onkeydown="if (event.key === 'Enter') entrar()">
+            <p class="mensagem-erro" id="mensagemErro"></p>
+            <button type="button" class="botao-entrar" onclick="entrar()">Entrar</button>
+        </section>
+
+        <section class="area-pedidos" id="areaPedidos">
+            <h1>Pedidos de orçamento</h1>
+            <p id="totalPedidos"></p>
+            <div class="lista-pedidos" id="listaPedidos"></div>
         </section>
     </main>
+
+    <script src="scripts/api.js"></script>
+    <script src="scripts/admin.js"></script>
 </body>
 </html>
