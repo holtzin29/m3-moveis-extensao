@@ -21,11 +21,18 @@ const linkWhatsApp = (pedido) => {
     // só o primeiro nome, fica mais natural na conversa
     let primeiroNome = pedido.nome.trim().split(" ")[0];
 
-    let mensagem = `Olá, ${primeiroNome}! Aqui é o Reginaldo, da R2 Móveis Planejados. Recebi seu pedido de orçamento pelo site`;
+    // monta o "para cozinha, em Itajaí" só com o que o cliente preencheu
+    let detalhes = "";
     if (pedido.ambiente && pedido.ambiente !== "Outro") {
-        mensagem += ` para ${pedido.ambiente}`;
+        detalhes += " para " + pedido.ambiente.charAt(0).toLowerCase() + pedido.ambiente.slice(1);
     }
-    mensagem += ". Podemos conversar?";
+    if (pedido.cidade) {
+        detalhes += ", em " + pedido.cidade.trim();
+    }
+
+    let mensagem = `Olá, ${primeiroNome}! Tudo bem? Aqui é o Reginaldo, da R2 Móveis Planejados.
+Recebi seu pedido de orçamento pelo site${detalhes}. Obrigado pelo contato!
+Para eu preparar o orçamento, podemos combinar um horário para conversar ou agendar uma visita para tirar as medidas?`;
 
     return "https://wa.me/" + numeros + "?text=" + encodeURIComponent(mensagem);
 };
