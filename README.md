@@ -35,7 +35,7 @@ Navegador ──► GitHub Pages (index.html, admin.html)
 
 - O endereço da API fica em `scripts/api.js`. No site publicado ele usa `https://r2-moveis-api.onrender.com`; rodando no PC usa `http://127.0.0.1:3000`.
 - **Formulário de orçamento** (`scripts/scripts.js`): manda o pedido para `POST /orcamentos` e abre o WhatsApp da R2 com a mensagem pronta.
-- **Área do marceneiro** (`scripts/admin.js`): manda a senha no cabeçalho `senha` para `GET /orcamentos` e mostra os pedidos em cards.
+- **Área do marceneiro** (`scripts/admin.js`): manda a senha no cabeçalho `senha` para `GET /orcamentos` e mostra os pedidos em cards. Em cada card, o telefone abre o WhatsApp do cliente com uma mensagem pronta e a lixeira apaga o pedido (`DELETE /orcamentos/:id`).
 - A API só aceita chamadas do endereço configurado em `ORIGEM_FRONT` (CORS).
 - As fotos ficam no front, em `imagem/imagens/`; o banco guarda só o caminho.
 
@@ -105,6 +105,7 @@ O script `backend/seed.js` (`npm run seed`) apaga e recria os 13 projetos e gara
 | `GET /projetos/:id` | um projeto pelo id | 200, ou 404 `{ "erro": "Projeto não encontrado" }` |
 | `POST /orcamentos` | salva um pedido do formulário | 201 com o pedido, ou 400 `{ "erro": "Nome e telefone são obrigatórios" }` |
 | `GET /orcamentos` | lista os pedidos, mais novos primeiro (cabeçalho `senha`) | 200, ou 401 com senha errada |
+| `DELETE /orcamentos/:id` | apaga um pedido (cabeçalho `senha`) | 200 `{ "mensagem": "Pedido apagado" }`, 401 com senha errada ou 404 se não existir |
 
 Erros inesperados respondem 500 `{ "erro": "Erro no servidor" }`.
 
@@ -122,6 +123,10 @@ A Área do marceneiro pede só uma senha, sem usuário. Como ela mostra nome e t
 - **Build Command:** `npm install`
 - **Start Command:** `npm start`
 - **Environment:** `MONGODB_URI`, `ORIGEM_FRONT` (`https://holtzin29.github.io`) e `ADMIN_SENHA`
+
+O serviço foi criado pelo link público do repositório, então **o Render não atualiza sozinho**: depois de um merge que mexe em `backend/`, é preciso clicar em **Manual Deploy → Deploy latest commit** no painel do Render. Mudanças só no front não precisam disso.
+
+**Cache do navegador:** os arquivos CSS e JS são chamados com `?v=` no final (ex.: `scripts/admin.js?v=3`). Ao mudar um desses arquivos, aumente o número no `index.html` ou no `admin.html`, senão o navegador de quem já visitou o site continua usando a versão antiga.
 
 ## Equipe
 
